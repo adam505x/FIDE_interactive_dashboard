@@ -1,0 +1,62 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 640,
+  "height": 380,
+  "params": [
+    {
+      "name": "brush",
+      "select": {
+        "type": "interval",
+        "encodings": ["x"]
+      }
+    }
+  ],
+  "mark": {
+    "type": "point",
+    "opacity": 0.45,
+    "filled": true,
+    "strokeWidth": 0
+  },
+  "encoding": {
+    "x": {
+      "field": "rating",
+      "type": "quantitative",
+      "title": "FIDE Rating",
+      "scale": {"domain": [1380, 2880]}
+    },
+    "y": {
+      "field": "age",
+      "type": "quantitative",
+      "title": "Age",
+      "scale": {"domain": [5, 95]}
+    },
+    "color": {
+      "condition": {
+        "param": "brush",
+        "empty": true,
+        "field": "title_tier",
+        "type": "nominal",
+        "scale": {
+          "domain": ["GM", "IM", "FM", "CM"],
+          "range": ["#e45756", "#f58518", "#4c78a8", "#72b7b2"]
+        },
+        "legend": {"title": "Title tier", "orient": "top-left"}
+      },
+      "value": "#dddddd"
+    },
+    "size": {
+      "field": "games",
+      "type": "quantitative",
+      "scale": {"range": [20, 300]},
+      "legend": null
+    },
+    "tooltip": [
+      {"field": "name", "title": "Name"},
+      {"field": "fed", "title": "Federation"},
+      {"field": "rating", "title": "Rating"},
+      {"field": "title", "title": "Title"},
+      {"field": "age", "title": "Age"},
+      {"field": "games", "title": "Games"}
+    ]
+  }
+}

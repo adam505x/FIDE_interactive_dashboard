@@ -1,0 +1,33 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 920,
+  "height": 380,
+  "data": {"url": "../data/fide_titled.json"},
+  "mark": "rect",
+  "config": {"view": {"fill": "#c8c8c8"}},
+  "encoding": {
+    "x": {
+      "field": "age",
+      "type": "quantitative",
+      "bin": {"step": 5},
+      "title": "Age"
+    },
+    "y": {
+      "field": "rating",
+      "type": "quantitative",
+      "bin": {"step": 50},
+      "title": "FIDE Rating"
+    },
+    "color": {
+      "aggregate": "count",
+      "type": "quantitative",
+      "scale": {"scheme": "viridis", "type": "log"},
+      "legend": {"title": "Players", "orient": "right", "gradientLength": 120}
+    },
+    "tooltip": [
+      {"field": "age",    "type": "quantitative", "bin": {"step": 5},  "title": "Age range"},
+      {"field": "rating", "type": "quantitative", "bin": {"step": 50}, "title": "Rating range"},
+      {"aggregate": "count", "type": "quantitative", "title": "Players", "format": ","}
+    ]
+  }
+}

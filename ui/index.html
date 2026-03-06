@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIDE Rating Dashboard - March 2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FIDE Rating Dashboard</h1>
+    <p>
+      Exploring 15,829 titled FIDE chess players (GM, IM, FM, CM) - March 2026.
+      The world map and top-10 ranking update together when you change the metric.
+      By Adam McIntyre for COMP30750 Information Visualisation.
+    </p>
+  </header>
+
+  <main>
+    <!-- Title counts + rating distributions side by side -->
+    <div class="row top-row">
+      <section class="card" id="title-bar-card">
+        <h2>Players by Title &amp; Sex</h2>
+        <div id="title-bar"></div>
+      </section>
+      <section class="card" id="distribution-card">
+        <h2>Rating Distribution by Sex</h2>
+        <div id="distribution"></div>
+      </section>
+    </div>
+
+    <!-- Heatmap (full width) -->
+    <section class="card" id="heatmap-card">
+      <h2>Rating vs Age - Titled Players</h2>
+      <div id="heatmap"></div>
+    </section>
+
+    <!-- World map + top 10 countries row -->
+    <div class="row choropleth-row">
+      <section class="card" id="choropleth-card">
+        <div class="card-header">
+          <h2>World Chess Geography</h2>
+          <div class="metric-selector">
+            <label for="choropleth-metric">Metric:</label>
+            <select id="choropleth-metric">
+              <option value="gm_count">GM Count</option>
+              <option value="gm_per_million">GMs per million population</option>
+              <option value="gm_per_gdp_per_capita">GMs per $1k GDP per capita</option>
+            </select>
+          </div>
+        </div>
+        <div id="choropleth"></div>
+      </section>
+      <section class="card" id="top-countries-card">
+        <h2 id="top-countries-title">Top 10 Countries - GM Count</h2>
+        <div id="top-countries"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

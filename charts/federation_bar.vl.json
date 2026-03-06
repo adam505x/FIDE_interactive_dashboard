@@ -1,0 +1,32 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 380,
+  "height": 380,
+  "mark": "bar",
+  "encoding": {
+    "y": {
+      "field": "fed",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null,
+      "axis": {"labelFontSize": 11}
+    },
+    "x": {
+      "field": "gm_count",
+      "type": "quantitative",
+      "title": "Number of GMs / WGMs"
+    },
+    "color": {
+      "field": "gm_per_million",
+      "type": "quantitative",
+      "scale": {"scheme": "blues"},
+      "legend": {"title": "GMs per million", "orient": "bottom-right"}
+    },
+    "tooltip": [
+      {"field": "fed", "title": "Federation"},
+      {"field": "gm_count", "title": "GMs / WGMs"},
+      {"field": "gm_per_million", "title": "GMs per million", "format": ".2f"},
+      {"field": "total_players", "title": "Total players"}
+    ]
+  }
+}

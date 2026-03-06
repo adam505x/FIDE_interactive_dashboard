@@ -1,0 +1,62 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 900,
+  "height": 480,
+  "projection": {"type": "naturalEarth1"},
+  "layer": [
+    {
+      "data": {
+        "url": "https://cdn.jsdelivr.net/npm/vega-datasets@2/data/world-110m.json",
+        "format": {"type": "topojson", "feature": "countries"}
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#d0d0d0",
+        "stroke": "#fff",
+        "strokeWidth": 0.5
+      }
+    },
+    {
+      "data": {
+        "url": "https://cdn.jsdelivr.net/npm/vega-datasets@2/data/world-110m.json",
+        "format": {"type": "topojson", "feature": "countries"}
+      },
+      "transform": [
+        {
+          "lookup": "id",
+          "from": {
+            "data": {"url": "../data/fide_choropleth.json"},
+            "key": "id",
+            "fields": ["fed", "gm_count", "gm_per_million", "total_players", "avg_rating", "gm_per_gdp_per_capita"]
+          }
+        },
+        {"filter": "datum.fed != null"}
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#fff",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "color": {
+          "field": "gm_count",
+          "type": "quantitative",
+          "scale": {"scheme": "orangered", "type": "sqrt"},
+          "legend": {
+            "title": "GM / WGM Count",
+            "orient": "bottom-right",
+            "gradientLength": 130
+          }
+        },
+        "tooltip": [
+          {"field": "fed", "title": "Federation"},
+          {"field": "gm_count", "title": "GMs / WGMs"},
+          {"field": "total_players", "title": "Total players"},
+          {"field": "avg_rating", "title": "Avg rating"},
+          {"field": "gm_per_million", "title": "GMs per million", "format": ".2f"},
+          {"field": "gm_per_gdp_trillion", "title": "GMs per GDP trillion", "format": ".1f"}
+        ]
+      }
+    }
+  ]
+}

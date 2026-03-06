@@ -1,0 +1,61 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Rating Distribution of Titled Players — March 2026",
+    "anchor": "start",
+    "fontSize": 14
+  },
+  "data": {"url": "../data/fide_titled.json"},
+  "resolve": {"scale": {"x": "shared", "y": "shared"}},
+  "spacing": 8,
+  "vconcat": [
+    {
+      "title": {"text": "Male players", "anchor": "start", "color": "#4c78a8"},
+      "width": 740,
+      "height": 200,
+      "transform": [{"filter": "datum.sex === 'M'"}],
+      "mark": {"type": "bar", "color": "#4c78a8"},
+      "encoding": {
+        "x": {
+          "field": "rating",
+          "type": "quantitative",
+          "bin": {"step": 25},
+          "title": "FIDE Standard Rating"
+        },
+        "y": {
+          "aggregate": "count",
+          "type": "quantitative",
+          "title": "Players"
+        },
+        "tooltip": [
+          {"field": "rating", "bin": {"step": 25}, "title": "Rating range"},
+          {"aggregate": "count", "title": "Players"}
+        ]
+      }
+    },
+    {
+      "title": {"text": "Female players", "anchor": "start", "color": "#f58518"},
+      "width": 740,
+      "height": 200,
+      "transform": [{"filter": "datum.sex === 'F'"}],
+      "mark": {"type": "bar", "color": "#f58518"},
+      "encoding": {
+        "x": {
+          "field": "rating",
+          "type": "quantitative",
+          "bin": {"step": 25},
+          "title": "FIDE Standard Rating"
+        },
+        "y": {
+          "aggregate": "count",
+          "type": "quantitative",
+          "title": "Players"
+        },
+        "tooltip": [
+          {"field": "rating", "bin": {"step": 25}, "title": "Rating range"},
+          {"aggregate": "count", "title": "Players"}
+        ]
+      }
+    }
+  ]
+}

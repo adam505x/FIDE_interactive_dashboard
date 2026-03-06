@@ -1,0 +1,61 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {"url": "../data/fide_titled.json"},
+  "resolve": {"scale": {"y": "shared"}},
+  "spacing": 8,
+  "vconcat": [
+    {
+      "title": {"text": "Male players", "anchor": "start", "color": "#4c78a8"},
+      "width": 260,
+      "height": 170,
+      "transform": [{"filter": "datum.sex === 'M'"}],
+      "mark": {"type": "bar", "color": "#4c78a8"},
+      "encoding": {
+        "x": {
+          "field": "title_tier",
+          "type": "nominal",
+          "sort": ["GM", "IM", "FM", "CM"],
+          "title": null,
+          "axis": {"labelFontWeight": "bold", "labelFontSize": 12}
+        },
+        "y": {
+          "aggregate": "count",
+          "type": "quantitative",
+          "title": "Players"
+        },
+        "tooltip": [
+          {"field": "title_tier", "title": "Title tier"},
+          {"aggregate": "count", "title": "Players"}
+        ]
+      }
+    },
+    {
+      "title": {"text": "Female players", "anchor": "start", "color": "#f58518"},
+      "width": 260,
+      "height": 170,
+      "transform": [
+        {"filter": "datum.sex === 'F'"},
+        {"calculate": "datum.title_tier", "as": "title_label"}
+      ],
+      "mark": {"type": "bar", "color": "#f58518"},
+      "encoding": {
+        "x": {
+          "field": "title_label",
+          "type": "nominal",
+          "sort": ["GM", "IM", "FM", "CM"],
+          "title": "Title Tier",
+          "axis": {"labelFontWeight": "bold", "labelFontSize": 12}
+        },
+        "y": {
+          "aggregate": "count",
+          "type": "quantitative",
+          "title": "Players"
+        },
+        "tooltip": [
+          {"field": "title_label", "title": "Title tier"},
+          {"aggregate": "count", "title": "Players"}
+        ]
+      }
+    }
+  ]
+}
